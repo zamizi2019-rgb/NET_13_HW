@@ -1,6 +1,4 @@
 ﻿//Методы
-using System.Numerics;
-
 void showDebtorsAgeMethod(List<Debtor> debtors)
 {
     var result = debtors.Where(debtor => DateTime.Now - debtor.BirthDay >= TimeSpan.FromDays(365 * 36) &&  DateTime.Now - debtor.BirthDay <= TimeSpan.FromDays(365 * 46));
