@@ -1,49 +1,44 @@
 ﻿//Методы
+using System.Numerics;
+
 void showDebtorsAgeMethod(List<Debtor> debtors)
 {
-    foreach (var debtor in debtors)
+    var result = debtors.Where(debtor => DateTime.Now - debtor.BirthDay >= TimeSpan.FromDays(365 * 36) &&  DateTime.Now - debtor.BirthDay <= TimeSpan.FromDays(365 * 46));
+
+    foreach (var debtor in result)
     {
-        if (DateTime.Now - debtor.BirthDay >= TimeSpan.FromDays(365 * 36) && DateTime.Now - debtor.BirthDay <= TimeSpan.FromDays(365 * 45))
-        {
-            Console.WriteLine(debtor);
-        }
+        Console.WriteLine(debtor);
     }
 }
 void showDebtorsDebtMethod(List<Debtor> debtors)
 {
-    foreach (var debtor in debtors)
+    var result = debtors.Where(debtor => debtor.Debt < 5000);
+    foreach (Debtor debtor in result)
     {
-        if (debtor.Debt <= 5000)
-        {
-            Console.WriteLine(debtor);
-        }
+        Console.WriteLine(debtor);
     }
 }
 void showDebtorsLetterMethod(List<Debtor> debtors)
 {
-    foreach (var debtor in debtors)
+    var result = debtors.Where(debtor => debtor.FullName.StartsWith("A"));
+    foreach (Debtor debtor in result)
     {
-        if (debtor.FullName.StartsWith("A"))
-        {
-            Console.WriteLine(debtor);
-        }
+        Console.WriteLine(debtor);
     }
 }
 void showDebtorsWinterMethod(List<Debtor> debtors)
 {
-    foreach (var debtor in debtors)
+    var result = debtors.Where(debtor => debtor.BirthDay.Month == 12 || debtor.BirthDay.Month == 1 || debtor.BirthDay.Month == 2);
+    foreach (Debtor debtor in result)
     {
-        if (debtor.BirthDay.Month == 12 || debtor.BirthDay.Month == 1 || debtor.BirthDay.Month == 2)
-        {
-            Console.WriteLine(debtor);
-        }
+        Console.WriteLine(debtor);
     }
 }
 //Запросы
 void showDebtorsAge(List<Debtor> debtors)
 {
     var result = from s in debtors
-                 where  DateTime.Now-s.BirthDay >= TimeSpan.FromDays(365 * 36) && DateTime.Now - s.BirthDay <= TimeSpan.FromDays(365 * 45)
+                 where DateTime.Now - s.BirthDay >= TimeSpan.FromDays(365 * 36) && DateTime.Now - s.BirthDay <= TimeSpan.FromDays(365 * 46)
                  select s;
     foreach (var debtor in result)
     {
@@ -53,7 +48,7 @@ void showDebtorsAge(List<Debtor> debtors)
 void showDebtorsDebt(List<Debtor> debtors)
 {
     var result = from s in debtors
-                 where s.Debt <= 5000 
+                 where s.Debt <= 5000
                  select s;
     foreach (var debtor in result)
     {
